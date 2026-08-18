@@ -1,0 +1,109 @@
+========================================================================
+         🏥 MEDCARE HOSPITAL MANAGEMENT SYSTEM - SETUP & RUN GUIDE
+========================================================================
+
+1. TECH STACK USED IN THIS PROJECT
+----------------------------------
+• Frontend:
+  - Framework: React.js (built with Vite)
+  - Routing: React Router DOM v6
+  - HTTP Client: Axios
+  - Icons & UI: Lucide React & Google Fonts (Plus Jakarta Sans)
+  - Styling: Custom CSS3 with Dark Enterprise Sidebar & Status Dots
+
+• Backend:
+  - Language: Python 3.13
+  - Framework: FastAPI
+  - Web Server: Uvicorn
+  - Database ORM: SQLAlchemy 2.0
+  - Data Validation: Pydantic v2 & Email-Validator
+  - Authentication: PyJWT (JSON Web Tokens) & PBKDF2 SHA-256 Password Hashing
+
+• Database:
+  - SQLite3 (File: hospital.db)
+
+
+2. REQUIRED PACKAGES & DEPENDENCIES TO INSTALL
+----------------------------------------------
+A) Backend Python Packages:
+   • fastapi
+   • uvicorn
+   • sqlalchemy
+   • pydantic
+   • pyjwt
+   • email-validator
+   • python-multipart
+
+B) Frontend Node.js Packages:
+   • react
+   • react-dom
+   • react-router-dom
+   • axios
+   • lucide-react
+
+
+3. STEP-BY-STEP RUN INSTRUCTIONS
+---------------------------------
+
+STEP A: RUNNING THE BACKEND (TERMINAL 1)
+----------------------------------------
+1. Open Terminal 1 and navigate to the project directory:
+   cd c:\Users\prudh\Desktop\HM.v1\backend
+
+2. Install all required Python packages (run this command):
+   python -m pip install fastapi uvicorn sqlalchemy pydantic pyjwt email-validator python-multipart
+
+3. Seed the database with demo accounts & departments:
+   python seed.py
+
+4. Start the FastAPI backend server:
+   python -m uvicorn main:app --host 127.0.0.1 --port 8000 --reload
+
+   --> Backend Server will be running at: http://127.0.0.1:8000
+   --> Swagger API Documentation: http://127.0.0.1:8000/docs
+
+
+STEP B: RUNNING THE FRONTEND (TERMINAL 2)
+-----------------------------------------
+1. Open Terminal 2 and navigate to the frontend directory:
+   cd c:\Users\prudh\Desktop\HM.v1\frontend
+
+2. Install all frontend packages (run this command):
+   npm install
+
+3. Start the React development server:
+   npm run dev
+
+   --> Frontend Website will be running at: http://localhost:5173
+
+
+4. DEMO USER CREDENTIALS FOR TESTING
+------------------------------------
+You can log in manually or use the 1-Click Quick Demo Login buttons on the website:
+
+• PATIENT ROLE:
+  Email:    patient@hospital.com
+  Password: patient123
+
+• DOCTOR ROLE (Cardiology):
+  Email:    dr.sarah@hospital.com
+  Password: doctor123
+
+• RECEPTIONIST / STAFF ROLE:
+  Email:    staff@hospital.com
+  Password: staff123
+
+• ADMIN ROLE:
+  Email:    admin@hospital.com
+  Password: admin123
+
+
+5. MANDATORY TESTING FLOW (1-MINUTE TEST)
+------------------------------------------
+1. Open http://localhost:5173 and Login as Patient (John Doe).
+2. Click "Book Appointment", select Cardiology & Dr. Sarah Jenkins, pick date & time slot.
+3. Logout and Login as Receptionist (staff@hospital.com). Click "Confirm" on the appointment.
+4. Logout and Login as Doctor (dr.sarah@hospital.com). Click "Start Consultation", fill diagnosis & prescription, click "Complete Consultation".
+5. Logout and Login as Receptionist. Go to Billing & click "Collect Payment".
+6. Logout and Login as Patient. Check that Appointment is "Completed", Prescriptions are visible, and Bill status is "Paid".
+========================================================================
